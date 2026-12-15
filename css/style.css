@@ -1,0 +1,365 @@
+/* Right in His Eyes: phone-first styles.
+   Theme "Cedar and bronze": Solomon's temple (1 Kings 6-7). Cedar panelling, bronze pillars,
+   lily-white, pomegranate red, and verdigris (bronze patina) for water and success. */
+:root {
+  --cedar: #2B1A12;
+  --cedar-2: #36231A;
+  --cedar-3: #452E20;
+  --line: #634733;
+  --lily: #F1E9DA;
+  --lily-dim: #C9B8A2;
+  --bronze: #CB9552;
+  --bronze-soft: rgba(203, 149, 82, .16);
+  --verdigris: #82B39C;
+  --pomegranate: #B3263C;
+  --pomegranate-text: #EE8F9A;
+  --display: 'Young Serif', 'Noto Serif SC', Georgia, serif;
+  --num: 'Young Serif', Georgia, serif;
+  --body: 'Instrument Sans', 'Noto Sans SC', system-ui, sans-serif;
+  --lh: 1.5;
+}
+html[lang^="zh"] {
+  --display: 'Noto Serif SC', 'Young Serif', serif;
+  --body: 'Noto Sans SC', 'Instrument Sans', sans-serif;
+  --lh: 1.75;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cedar);
+  color: var(--lily);
+  font: 1.0625rem/var(--lh) var(--body);
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; }
+html[lang^="zh"] h1, html[lang^="zh"] h2 { font-weight: 600; }
+h1 { font-size: 1.875rem; line-height: 1.15; margin-bottom: .75rem; }
+h1:focus { outline: none; }
+h2 { font-size: 1.125rem; line-height: 1.3; margin-bottom: .5rem; }
+p { margin: 0 0 .9rem; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--bronze); outline-offset: 2px; }
+.muted { color: var(--lily-dim); }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: .8rem 1.25rem;
+  border-radius: 6px;
+  border: 1px solid var(--bronze);
+  background: transparent;
+  color: var(--bronze);
+}
+.btn.primary { background: var(--bronze); color: var(--cedar); border-color: var(--bronze); }
+.btn.primary:active { background: #DDA866; }
+.btn.big { width: 100%; padding: 1rem 1.25rem; font-size: 1.125rem; }
+.btn.small { padding: .5rem .9rem; font-size: 1rem; }
+.btn.ghost { border-color: var(--line); color: var(--lily-dim); }
+.link {
+  background: none; border: 0; padding: .5rem;
+  color: var(--lily-dim); text-decoration: underline; font-size: .95rem;
+}
+
+.lang-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.lang-toggle button {
+  background: none; border: 0; padding: .4rem .7rem; color: var(--lily-dim); font-size: .95rem;
+  min-height: 40px;
+}
+.lang-toggle button[aria-pressed="true"] { background: var(--lily); color: var(--cedar); }
+
+/* ---------- start ---------- */
+.start { padding: 1rem 1.25rem 2.5rem; max-width: 1100px; margin: 0 auto; display: grid; gap: 1.5rem; }
+.start-top { display: flex; justify-content: flex-end; order: -2; }
+.start h1 { font-size: 2.5rem; line-height: 1.08; margin-bottom: .5rem; }
+.start .sub { color: var(--bronze); margin-bottom: 1.25rem; }
+.start-copy { max-width: 36rem; }
+.start-art { order: -1; }
+.rules { padding-left: 1.1rem; margin: 0 0 1.5rem; color: var(--lily-dim); }
+.rules li { margin-bottom: .35rem; }
+.start-form { display: grid; gap: .5rem; }
+.start-form label { font-weight: 600; }
+.start-form input {
+  padding: .8rem .9rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--cedar-2); font-size: 1.125rem; margin-bottom: .75rem;
+}
+.start-form input::placeholder { color: #9F8B76; }
+
+/* ---------- header bar ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: .75rem;
+  padding: .5rem 1rem; padding-top: max(.5rem, env(safe-area-inset-top));
+  background: var(--cedar);
+  border-bottom: 1px solid var(--line);
+}
+.bar-title { display: none; font-family: var(--display); }
+.bar-team { color: var(--lily-dim); font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+.timer { font-family: var(--num); font-size: 1.5rem; color: var(--bronze); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.timer small { font-family: var(--body); font-size: .8rem; color: var(--lily-dim); }
+.timer.over { color: var(--pomegranate-text); }
+
+/* ---------- layout ---------- */
+.layout {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "climb" "stage" "scroll";
+  gap: 1.25rem; padding: 1rem 1.1rem 1rem; max-width: 1180px; margin: 0 auto;
+}
+.climb { grid-area: climb; }
+.stage { grid-area: stage; min-width: 0; }
+.scroll { grid-area: scroll; border-top: 1px solid var(--line); padding-top: 1rem; }
+.foot { text-align: center; padding: 1rem 1rem max(1.5rem, env(safe-area-inset-bottom)); }
+
+/* ---------- the stairway ---------- */
+.climb-row { display: flex; align-items: flex-end; gap: .6rem; }
+.climb-eye { order: 2; width: 58px; flex: none; }
+.stair { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; align-items: flex-end; gap: 3px; }
+.step {
+  position: relative; flex: 1;
+  min-height: calc(26px + var(--i) * 11px);
+  border-top: 3px solid var(--line);
+  background: linear-gradient(var(--cedar-2), rgba(54, 35, 26, 0));
+  padding: .25rem .35rem;
+  color: var(--lily-dim);
+  font-family: var(--num);
+}
+.step-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.step-num { font-size: .95rem; }
+.step.done { border-top-color: var(--verdigris); color: var(--verdigris); }
+.step.current { border-top-color: var(--bronze); color: var(--bronze); background: linear-gradient(var(--bronze-soft), rgba(203, 149, 82, 0)); }
+.lamp { position: absolute; width: 14px; left: .35rem; top: -24px; filter: drop-shadow(0 0 6px rgba(203, 149, 82, .8)); }
+
+/* start screen: the diagonal stair at every size */
+.start-art .climb-row { display: block; }
+.start-art .climb-eye { width: 76px; margin: 0 0 .9rem 206px; }
+.stair--hero { flex-direction: column-reverse; align-items: flex-start; gap: 0; }
+.stair--hero .step { border-top-color: var(--bronze); flex: none; width: 116px; min-height: 40px; margin-left: calc(var(--i) * 46px); padding: .35rem .55rem; }
+.stair--hero .step-name { position: static; width: auto; height: auto; clip: auto; display: block; font-family: var(--display); font-size: .95rem; color: var(--lily); line-height: 1.2; }
+.stair--hero .step-num { display: none; }
+
+/* ---------- the eye ---------- */
+.eye { display: block; width: 100%; height: auto; overflow: visible; }
+.eye path, .eye circle { fill: none; stroke-width: 3.5; stroke-linecap: round; }
+.frag.missing path, .frag.missing circle { stroke: var(--line); stroke-dasharray: 2 5; }
+.frag.has path, .frag.has circle { stroke: var(--lily); }
+.frag.has .pupil { fill: var(--lily); }
+.frag.missing .pupil { stroke: none; }
+.frag.glow path, .frag.glow circle { stroke: var(--bronze); filter: drop-shadow(0 0 3px rgba(203, 149, 82, .9)); }
+.frag.glow .pupil { fill: var(--bronze); }
+.rays line { stroke: var(--bronze); stroke-width: 2.5; stroke-linecap: round; }
+.eye.opening .lids { transform-box: view-box; transform-origin: 50px 50px; animation: eye-open 1.8s cubic-bezier(.2, .7, .2, 1) both; }
+.eye.opening .rays { animation: rays-in 1.2s 1.2s ease-out both; }
+@keyframes eye-open { 0% { transform: scaleY(.06); } 55% { transform: scaleY(.06); } 100% { transform: scaleY(1); } }
+@keyframes rays-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- chapter text ---------- */
+.story { max-width: 62ch; }
+.puzzle { margin: 1.25rem 0; }
+.result {
+  border-left: 3px solid var(--verdigris);
+  background: var(--cedar-2);
+  padding: .9rem 1rem .1rem;
+  margin: 1.25rem 0;
+  max-width: 62ch;
+  border-radius: 0 6px 6px 0;
+}
+.result.trap { border-left-color: var(--pomegranate); }
+.verdict { font-weight: 700; color: var(--verdigris); }
+.result.trap .verdict { color: var(--pomegranate-text); }
+.msg { color: var(--pomegranate-text); margin: .75rem 0 0; }
+
+.choices { display: grid; gap: .75rem; margin-top: 1.25rem; }
+.choice {
+  text-align: left; padding: 1rem 1.1rem; min-height: 64px;
+  background: var(--cedar-2); border: 1px solid var(--line); border-radius: 6px;
+  line-height: 1.4;
+}
+.choice:active { border-color: var(--bronze); background: var(--cedar-3); }
+
+/* ---------- locks ---------- */
+.lock {
+  margin-top: 1.5rem; padding: 1rem;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--cedar-2);
+}
+.lock-label { font-weight: 600; margin-bottom: .5rem; }
+.lock-row { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.lock-box {
+  width: 3rem; height: 3.6rem; flex: none;
+  text-align: center; font-family: var(--num); font-size: 1.75rem;
+  background: var(--cedar); border: 1px solid var(--line); border-bottom: 3px solid var(--bronze);
+  border-radius: 4px 4px 0 0; padding: 0;
+}
+.lock-box.wide { width: 3.9rem; }
+.lock .btn { width: 100%; }
+.shake { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* ---------- hints ---------- */
+.hints { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; max-width: 62ch; }
+.hints ul { margin: 0; padding-left: 1.2rem; }
+.hints li { margin-bottom: .6rem; }
+.hint-locked { color: var(--lily-dim); font-style: italic; list-style: none; margin-left: -1.2rem; }
+.hint-locked .btn { display: block; margin-top: .5rem; font-style: normal; }
+.hint.answer { color: var(--bronze); }
+.hint .btn { display: block; margin-top: .6rem; }
+html[lang^="zh"] .hint-locked { font-style: normal; }
+
+/* ---------- Asa: standing stones ---------- */
+.idols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.idol {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .2rem;
+  min-height: 5.5rem; padding: .6rem .55rem .55rem; text-align: left;
+  background: var(--cedar-3); border: 1px solid var(--line); border-top: 4px solid var(--bronze);
+  border-radius: 3px 3px 6px 6px;
+  line-height: 1.2; font-size: .92rem;
+}
+.idol-sub { color: var(--lily-dim); font-size: .8rem; font-style: italic; }
+html[lang^="zh"] .idol-sub { font-style: normal; }
+.idol.removed { background: transparent; border: 1px dashed var(--line); color: var(--lily-dim); }
+.idol.removed .idol-name { text-decoration: line-through; }
+.idol-gone { margin-top: auto; font-size: .78rem; color: var(--verdigris); }
+
+/* ---------- Jehoshaphat: search the Scriptures ---------- */
+.riddles { margin: 0; padding-left: 1.4rem; display: grid; gap: .7rem; max-width: 62ch; }
+.riddles li::marker { font-family: var(--num); color: var(--bronze); }
+
+/* ---------- Hezekiah: the letter and the prayer ---------- */
+.letter {
+  margin: 0 0 1.5rem; padding: 1rem 1.1rem;
+  background: var(--cedar-2); border: 1px solid var(--line); border-left: 3px solid var(--pomegranate);
+  border-radius: 0 6px 6px 0; max-width: 62ch;
+}
+.letter figcaption { font-family: var(--display); color: var(--pomegranate-text); margin-bottom: .4rem; }
+.letter p { margin: 0 0 .5rem; color: var(--lily-dim); font-style: italic; }
+html[lang^="zh"] .letter p { font-style: normal; }
+.letter cite { margin-top: 0; font-size: .9rem; }
+.prayer { max-width: 62ch; }
+.prayer-text { font-family: var(--display); font-size: 1.15rem; line-height: 2.3; }
+html[lang^="zh"] .prayer-text { line-height: 2.4; }
+.blank {
+  width: 7.5em; padding: .15rem .4rem; margin: 0 .15rem;
+  font-family: var(--body); font-size: 1rem; line-height: 1.3;
+  background: var(--cedar); border: 0; border-bottom: 2px solid var(--bronze); border-radius: 3px 3px 0 0;
+}
+html[lang^="zh"] .blank { width: 4.5em; }
+.blank::placeholder { color: #8C735E; text-align: center; }
+.prayer .small { font-size: .9rem; margin: 0 0 .3rem; }
+.pw {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0 .05em; margin: 0;
+  line-height: inherit; border-radius: 3px; cursor: pointer;
+}
+.pw:hover { background: var(--bronze-soft); }
+.pw-fix { white-space: nowrap; }
+.pw-fix s { color: var(--pomegranate-text); text-decoration-thickness: 2px; margin-right: .2rem; }
+.pw-fix .blank { width: 6em; margin: 0; }
+html[lang^="zh"] .pw-fix .blank { width: 4em; }
+.pw-undo {
+  font: inherit; font-size: .95rem; line-height: 1; color: var(--lily-dim);
+  background: none; border: 0; padding: .3rem .35rem; margin-left: .1rem; cursor: pointer;
+}
+.pw-true { color: var(--verdigris); border-bottom: 2px solid var(--verdigris); }
+.prayer .btn { width: 100%; margin-top: .5rem; }
+
+/* ---------- Josiah: the rubble ---------- */
+.rubble { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: .3rem; max-width: 26rem; }
+.stone {
+  aspect-ratio: 1; padding: .15rem;
+  background: var(--cedar-3); border: 1px solid var(--line); border-radius: var(--r);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;
+  font-size: .72rem; line-height: 1.1; color: var(--lily);
+}
+.stone.open { background: transparent; border-style: dashed; cursor: default; }
+.stone.item { border: 1px solid var(--bronze); color: var(--bronze); }
+.stone.piece { border-color: var(--lily-dim); color: var(--lily); }
+.stone .icon { width: 1.5rem; height: 1.5rem; }
+.dust-num { font-family: var(--num); font-size: 1.5rem; color: var(--lily-dim); }
+.dust-num.zero { color: #7A6450; }
+.icon { width: 1.8rem; height: 1.8rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.found { margin: .9rem 0 .5rem; color: var(--lily-dim); }
+.clues { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.clues li { display: grid; grid-template-columns: 2rem 1fr; gap: .6rem; align-items: start; border-left: 2px solid var(--bronze); padding: .3rem .6rem; color: var(--lily); }
+.clues .icon { color: var(--bronze); }
+.clues p { margin: 0; }
+.book { margin: 0 0 1rem; padding: .8rem 1rem; max-width: 62ch; background: var(--cedar-2); border: 1px solid var(--line); border-radius: 6px; }
+.book figcaption { font-family: var(--display); color: var(--bronze); margin-bottom: .3rem; }
+.book p { margin: 0; font-family: var(--display); font-size: 1.05rem; line-height: 1.6; }
+.book .torn { color: #8C735E; letter-spacing: .1em; }
+.book cite { font-size: .9rem; }
+.lock-gate { margin-top: 1rem; padding: .8rem 1rem; border: 1px dashed var(--line); border-radius: 6px; color: var(--lily-dim); }
+
+/* ---------- fragment, finale, end ---------- */
+.frag-view { display: grid; gap: 1rem; }
+.frag-eye { width: 150px; }
+blockquote { margin: 0 0 1rem; font-family: var(--display); font-size: 1.3rem; line-height: 1.45; max-width: 34ch; }
+html[lang^="zh"] blockquote { max-width: 22em; }
+cite { display: block; margin-top: .5rem; font-style: normal; font-size: 1rem; color: var(--lily-dim); }
+.reign { color: var(--bronze); }
+.final-eye { width: 140px; margin: 1rem 0; }
+
+.end { text-align: left; }
+.end-eye { width: 190px; margin: .5rem 0 1rem; }
+.final-verse { font-size: 1.45rem; }
+.result-list { margin: 1.5rem 0; display: grid; gap: 1rem; }
+.result-list dt { color: var(--lily-dim); font-size: .95rem; }
+.result-list dd { margin: 0; }
+.result-list ul { margin: 0; padding-left: 1.1rem; }
+.big-time { font-family: var(--num); font-size: 2.25rem; color: var(--bronze); }
+.reflect { padding-left: 1.2rem; margin: 0 0 1.5rem; max-width: 62ch; }
+.reflect li { margin-bottom: .6rem; }
+
+/* ---------- scroll ---------- */
+.scroll ul { list-style: none; margin: 0; padding: 0; }
+.scroll li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75rem; padding: .35rem 0; border-bottom: 1px dashed var(--line); }
+.sc-king { font-family: var(--display); }
+.sc-years { font-size: .9rem; color: var(--bronze); }
+.sc-trap { flex-basis: 100%; font-size: .85rem; color: var(--verdigris); }
+.sc-trap.trap { color: var(--pomegranate-text); }
+
+/* ---------- larger screens (facilitator laptop or projector) ---------- */
+@media (min-width: 560px) {
+  .idols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .btn.big, .lock .btn, .prayer .btn { width: auto; }
+  .frag-view { grid-template-columns: 180px minmax(0, 1fr); align-items: center; gap: 2rem; }
+  .frag-eye { width: 180px; }
+}
+
+@media (min-width: 900px) {
+  h1 { font-size: 2.5rem; }
+  .bar { padding: .6rem 1.5rem; }
+  .bar-title { display: inline; }
+  .bar-team { flex: 1; }
+  .layout {
+    grid-template-columns: 290px minmax(0, 1fr);
+    grid-template-areas: "climb stage" "scroll stage";
+    grid-template-rows: auto 1fr;
+    column-gap: 3.5rem; padding: 2.5rem 1.5rem;
+  }
+  .scroll { border-top: 0; padding-top: 0; }
+  .climb .climb-row { display: block; }
+  .climb-eye { width: 96px; margin: 0 0 1.25rem 168px; }
+  .stair { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 0; }
+  .step { flex: none; width: 140px; min-height: 54px; margin-left: calc(var(--i) * 36px); padding: .45rem .6rem; }
+  .step-name { position: static; width: auto; height: auto; clip: auto; font-family: var(--display); font-size: 1rem; }
+  .step-num { display: none; }
+  .lamp { left: auto; right: .6rem; top: -26px; width: 15px; }
+
+  .start { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "top top" "copy art"; align-items: center; column-gap: 4rem; padding-top: 1.5rem; }
+  .start-top { grid-area: top; }
+  .start-copy { grid-area: copy; }
+  .start-art { grid-area: art; order: 0; }
+  .start h1 { font-size: 3.5rem; }
+  .start-art .climb-row { display: block; }
+  .start-art .climb-eye { width: 150px; margin: 0 0 1.5rem 250px; }
+  .start-art .stair { flex-direction: column-reverse; align-items: flex-start; gap: 0; }
+  .start-art .step { width: 190px; min-height: 66px; margin-left: calc(var(--i) * 52px); }
+  .start-art .step-name { font-size: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
